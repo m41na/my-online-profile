@@ -116,20 +116,44 @@ Once deployed, these are directly downloadable at URLs like
 
 ## Deploying to Cloudflare
 
-Both Cloudflare Worker projects stay configured exactly as they are today —
-build commands, deploy commands, and Wrangler asset directories are unchanged:
+The two Cloudflare Workers (`kerbdrop-business` for kerbdrop.com and
+`my-online-profile` for smaina.kerbdrop.com) currently use **Direct Upload**
+(deployments pushed to Cloudflare directly, not Git-integrated builds). A push
+to GitHub alone does not deploy them — deployment happens via either:
 
-- **Business Worker** (`kerbdrop.com`)
-  - Build command: `npm run build:business`
-  - Deploy command: `npx wrangler deploy --config wrangler.business.jsonc`
-- **Personal Worker** (`smaina.kerbdrop.com`)
-  - Build command: `npm run build:personal`
-  - Deploy command: `npx wrangler deploy`
+### Option 1 — GitHub Actions (automatic on push to `main`)
 
-Each build produces static `index.html` files, self-hosted font files,
-`sitemap.xml`, `robots.txt`, and a branded `404.html` (used by Wrangler's
-`not_found_handling: "404-page"` setting).
+`.github/workflows/deploy.yml` builds and deploys both Workers in parallel
+whenever `main` is pushed (or when triggered manually from GitHub's Actions tab).
 
-> Note: when pushing to GitHub, remember `package.json` and `package-lock.json`
-> changed together, and `astro.config.mjs` was removed — commit all changes so
-> Cloudflare's clean build doesn't try to install Astro packages.
+One-time setup:
+
+1. In Cloudflare, create an API token: **My Profile -> API Tokens -> Create Token**
+   using the **Edit Cloudflare Workers** template (Account resources: your account).
+2. Find your **Account ID** on the Cloudflare dashboard (Workers overview right sidebar).
+3. In GitHub, open **Settings -> Secrets and variables -> Actions** and add two
+   repository secrets:
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
+4. Merge the workflow into `main`. Merging triggers the first run; every later
+   push to `main` deploys both sites within a couple of minutes.
+
+Each job runs `npm ci`, `tsc --noEmit`, the target's `npm run build:*` script, and
+`npx wrangler deploy` with the matching `wrangler*.jsonc` config. Workers keep
+previous versions, so rollback is one click in Cloudflare's dashboard.
+
+### Option 2 — Manual deploy from your machine
+
+With Wrangler logged in (`npx wrangler login`), run:
+
+```bash
+npm run build:personal   && npx wrangler deploy --config wrangler.jsonc --no-autoconfig
+npm run build:business   && npx wrangler deploy --config wrangler.business.jsonc --no-autoconfig
+```
+
+Or build into a fresh folder (`OUT_DIR=out-b npx cross-env SITE_TARGET=business OUT_DIR=out-b node scripts/build.mjs`)
+and deploy with `npx wrangler deploy --assets out-b --config wrangler.business.jsonc --no-autoconfig`,
+or upload the contents of `dist/` / `dist-business/` via Cloudflare's dashboard
+**Deployments -> New deployment** (uploaded folder/zip must have `index.html`
+at its root). Both builds emit `index.html` per route, self-hosted fonts,
+`sitemap.xml`, `robots.txt`, and a `404.html` used by `not_found_handling: "404-page"`.

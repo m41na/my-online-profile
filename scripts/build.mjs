@@ -17,13 +17,14 @@ import { pathToFileURL } from 'node:url';
 const argTarget = process.argv.find((a) => a === 'business' || a === 'personal');
 const target = argTarget || (process.env.SITE_TARGET === 'business' ? 'business' : 'personal');
 const isBusiness = target === 'business';
-const outDir = isBusiness ? 'dist-business' : 'dist';
+const outDir = process.env.OUT_DIR || (isBusiness ? 'dist-business' : 'dist');
 const domain = isBusiness ? 'https://kerbdrop.com' : 'https://smaina.kerbdrop.com';
 
 console.log(`\nBuilding ${target} site -> ${outDir}/`);
 
 // Build into a clean staging directory first so output is never half-written.
-const stagingDir = resolve('.build', `${target}-${process.pid}-${Date.now()}`);
+const directOut = Boolean(process.env.OUT_DIR);
+const stagingDir = directOut ? resolve(outDir) : resolve('.build', `${target}-${process.pid}-${Date.now()}`);
 mkdirSync(stagingDir, { recursive: true });
 
 // 2. Client bundle (fonts + CSS + tiny mobile-nav script).
@@ -104,7 +105,9 @@ writeFileSync(
 
 // 7. Publish staged output into outDir.
 let publishedPath = outDir;
-try {
+if (directOut) {
+  // Built directly into a clean caller-specified directory; nothing to swap.
+} else try {
   rmSync(outDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
   renameSync(stagingDir, outDir);
 } catch {

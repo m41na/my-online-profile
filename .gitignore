@@ -6,3 +6,4 @@ dist-business/
 .wrangler/
 .env
 .DS_Store
+.deploy-*
