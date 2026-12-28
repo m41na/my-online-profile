@@ -50,11 +50,15 @@ function ssgDevServer(): Plugin {
           const result = mod.renderRoute(routeUrl, target, { mode: 'dev' });
           let html = await server.transformIndexHtml(routeUrl, result.html);
           if (isPersonalPrefix) {
-            html = html
-              .replace(/href="\/work/g, 'href="/personal/work')
-              .replace(/href="\/blog/g, 'href="/personal/blog')
-              .replace(/href="\/#/g, 'href="/personal/#')
-              .replace(/href="\//g, 'href="/personal/"');
+            // Prefix site-internal page/anchor links with /personal once, via a
+            // single pass callback — never chain partial string replacements.
+            // Leave asset links (/favicon.svg, images, etc.) unprefixed.
+            html = html.replace(/href="(\/[^"]*)"/g, (full, p1: string) => {
+              if (p1.startsWith('/@') || /\.[a-z0-9]+$/i.test(p1.split('#')[0])) {
+                return full;
+              }
+              return `href="/personal${p1}"`;
+            });
           }
           const activeBusiness = target === 'business';
           const switcher = `<div style="position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;gap:6px;align-items:center;padding:6px;background:#0B1220;border:1px solid rgba(255,255,255,0.2);border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,0.28);font:500 12px Inter,system-ui,sans-serif"><span style="color:#94a3b8;padding:0 6px;font-family:monospace;font-size:10px">PREVIEW</span><a href="/" style="padding:6px 10px;border-radius:3px;text-decoration:none;color:${activeBusiness ? '#fff' : '#cbd5e1'};background:${activeBusiness ? '#2563EB' : 'transparent'}">Business</a><a href="/personal/" style="padding:6px 10px;border-radius:3px;text-decoration:none;color:${!activeBusiness ? '#fff' : '#cbd5e1'};background:${!activeBusiness ? '#2563EB' : 'transparent'}">Personal</a></div>`;
