@@ -1,7 +1,8 @@
 node_modules/
 dist/
 dist-business/
-.astro/
+.ssg/
+.build/
 .wrangler/
 .env
 .DS_Store

@@ -1,88 +1,101 @@
 # ---------------------------------------------------------------------------
-# This drives BOTH sites from one file:
-#   - "personal" -> smaina.kerbdrop.com (practitioner voice, case studies, blog)
-#   - "business" -> kerbdrop.com (company voice, capability statement, no blog)
-# Which one a build uses is picked by the SITE_TARGET env var (see
-# package.json's build:personal / build:business scripts). Specializations,
-# engagements, and credentials are duplicated across both entries on
-# purpose — they're genuinely the same facts read by two different
-# audiences, and keeping each entry self-contained is worth the small
-# amount of duplication.
+# Single source of truth for BOTH sites.
 #
-# Case studies live in src/content/casework/ and are shared automatically
-# by both sites — no duplication needed there. Blog posts live in
-# src/content/blog/ and are personal-site-only by convention (not linked
-# in the business nav).
+#   shared:   facts that are true for both sites (edit once, updates both)
+#   business: kerbdrop.com        — company voice, C2C / vendor-partnership
+#   personal: smaina.kerbdrop.com — Stephen Maina's practitioner voice, blog
+#
+# How a page is assembled:
+#   Each target has a `sections:` list. The keys name components in
+#   src/components/sections.tsx — reorder a key to move the section on the
+#   page, delete it to hide it, or add a new key to place a new component.
+#
+# Case studies: src/content/casework/*.md   (status: live | draft)
+# Blog posts:   src/content/blog/*.md       (draft: true hides a post)
 # ---------------------------------------------------------------------------
-personal:
+
+shared:
   name: Kerbdrop
   principal: Stephen Maina
   principalTitle: Senior Principal Architect
-  tagline: Platform Migration. Legacy Modernization. Event-Driven Data. AI Integration.
-  positioning: >-
-    Kerbdrop is an independent engineering practice. It exists for one job:
-    walking into an organization that's charting its new journey on a platform
-    migration, a legacy rewrite, a micro-services modernization, or an AI
-    rollout that needs to hold up in production — and leaving it with working
-    systems and a team that can run them. Engagements have a start and an
-    end. No headcount, no ramp-up curve, no bench.
-  engagementModel: Available for C2C and 1099 engagements — short-term, scoped, and outcome-defined.
   location: Sheboygan, WI · Remote-first
   foundedYear: "2025"
-  email: smaina@kerbdrop.com
   phone: "(920) 441-6874"
+  positionShort: Platform migration, legacy modernization, event-driven data, and JVM AI integration
 
-  links:
-    - label: Email
-      url: "mailto:smaina@kerbdrop.com"
-    - label: LinkedIn
-      url: "https://www.linkedin.com/in/stephenmainalink"
-    - label: GitHub
-      url: "https://github.com/akilisha"
-
-  thesis:
-    eyebrow: The pattern
-    heading: Blazing the trail with enterprise solutions.
-    body: >-
-      I have consistently been building engineering solutions even before
-      the enterprise came up with a name for them: COBOL system decomposed
-      into microservices years before "AI-assisted modernization" was a
-      category. A CDC platform publishing domain-owned events before "data
-      mesh" had a name. A tiered deployment governance model before
-      "platform engineering" and "golden paths" were part of the
-      vocabulary. That instinct hasn't gone anywhere. Most platform teams
-      now have the tooling — Gartner puts adoption at 80% of large orgs by
-      2027 — but fewer than a third are seeing it actually pay off, and the
-      same gap is opening up with AI governance bolted onto platforms
-      after the fact instead of built in from the start. That's today's
-      version of the same problem: not whether you've got the trend, but
-      whether it actually works.
+  proof:
+    - value: "20+"
+      label: "Years of enterprise engineering"
+    - value: "3,600+"
+      label: "Projects migrated off Tanzu"
+    - value: "600+"
+      label: "CI/CD pipelines unified into one"
+    - value: "0"
+      label: "Missed migration deadlines"
 
   specializations:
     - title: Platform migration & governance
       detail: >-
         Moving off VMware/Tanzu onto OpenShift or Kubernetes at enterprise
-        scale, with the guardrails that keep 3,000+ services from becoming
-        3,000 snowflakes.
+        scale, with policy-as-code guardrails that keep 3,000+ services from
+        becoming 3,000 snowflakes.
       client: Discover Financial Services
+      caseStudy: tanzu-openshift-migration
+      tags: ["Tanzu / PCF", "OpenShift", "Kubernetes", "Policy-as-code"]
     - title: Legacy modernization
       detail: >-
-        Decomposing mainframe and monolith systems into micro-services,
-        including API design, documentation, and access management — with
-        the testing discipline that keeps the rewrite from becoming the
-        outage.
+        Decomposing mainframe and monolith systems into microservices —
+        API design, access management, and contract testing that keeps a
+        rewrite from becoming the outage.
       client: WPS Health Solutions
+      caseStudy: cobol-microservices-migration
+      tags: ["COBOL", "Java", "Microservices", "Contract testing"]
     - title: Event-driven data platforms
       detail: >-
-        CDC pipelines and stream processing that give every downstream
-        team its own live, domain-owned view of the data — not a shared
-        lake.
+        Log-based CDC and stream processing that give every downstream team
+        its own live, domain-owned view of the data — not a shared lake.
       client: DAIS Technology
+      caseStudy: cdc-event-driven-data-mesh
+      tags: ["Debezium", "Kafka Streams", "CDC", "Postgres"]
     - title: AI integration for JVM systems
       detail: >-
-        Wiring LLMs into production Java services in a way that's
-        observable and reliable, not just a demo that calls an API.
+        Wiring LLMs, RAG, and MCP tooling into production Java services so
+        they are observable, recoverable, and bounded — not just a demo.
       client: Oracle Corporation
+      caseStudy: helidon-langchain4j-ai-integration
+      tags: ["Helidon", "LangChain4j", "RAG", "Observability"]
+
+  thesis:
+    eyebrow: The pattern
+    heading: Built before the industry named it.
+    lead: >-
+      The pattern isn't chasing categories — it's delivering the working
+      architecture years before the category gets a name.
+    milestones:
+      - era: Before "AI-assisted modernization"
+        title: COBOL decomposed into microservices
+        body: >-
+          Mainframe claims logic extracted behind characterization and
+          contract tests, proving behavioral equivalence at every boundary
+          before retiring the system.
+      - era: Before "data mesh"
+        title: Domain-owned views over live CDC
+        body: >-
+          Log-based Debezium CDC and Kafka Streams materializing separate,
+          purpose-built views from Postgres — five stakeholder groups on
+          live data from one source of truth, not one shared lake.
+      - era: Before "platform engineering" & "golden paths"
+        title: Tiered deployment governance at scale
+        body: >-
+          A freshman-to-senior maturity model driven by automated quality
+          scores — earned autonomy for high-scoring teams, guardrails where
+          needed, and 3,600+ projects moved without a missed deadline.
+    closing: >-
+      The tooling is mainstream now — Gartner projects platform engineering
+      adoption at 80% of large organizations by 2027 — yet fewer than a third
+      are seeing it pay off, and AI is repeating the same mistake with
+      governance bolted on after the fact. The gap isn't adopting the trend.
+      It's making the architecture actually work.
 
   engagements:
     - org: Discover Financial Services
@@ -107,106 +120,119 @@ personal:
       note: High-throughput logistics platform
       years: "2013–2014"
 
-  credentials:
-    education:
-      - M.Sc. Computer Science, Maharishi International University
-      - B.Sc. Mechanical/Production Engineering, Moi University
-    certifications:
-      - AWS Certified Cloud Practitioner
-      - "Microsoft Certified: Azure Fundamentals"
-      - Oracle Cloud Infrastructure Associate
-    yearsExperience: "20+"
 
+  links:
+    - label: LinkedIn
+      url: "https://www.linkedin.com/in/stephenmainalink"
+    - label: GitHub
+      url: "https://github.com/akilisha"
+
+  writing:
+    eyebrow: Engineering notes
+    heading: Notes from systems I'm actually building.
+    subtitle: Deep-dives on Java AI integration, middleware design, and platform engineering — written from working code, not slideware.
+
+# ---------------------------------------------------------------------------
 business:
-  name: Kerbdrop
+  brand: Kerbdrop
   legalName: Kerbdrop LLC
-  principal: Stephen Maina
   principalTitle: Founder & Principal Architect
-  tagline: Platform Migration. Legacy Modernization. Event-Driven Data. AI Integration.
+  domain: https://kerbdrop.com
+  email: info@kerbdrop.com
+  engagementModel: Open to C2C subcontract & vendor-partnership engagements
   positioning: >-
     Kerbdrop LLC is an independent engineering firm delivering senior platform
-    architecture and modernization work on a subcontract basis — scoped
-    engagements with working systems at the end.
-  engagementModel: Open to C2C subcontract and vendor-partnership engagements.
-  location: Sheboygan, WI · Remote-first
-  foundedYear: "2025"
-  email: info@kerbdrop.com
-  phone: "(920) 441-6874"
+    architecture and modernization on a subcontract basis — scoped engagements
+    with working systems at the end.
 
-  links:
-    - label: Email
-      url: "mailto:info@kerbdrop.com"
-    - label: LinkedIn
-      url: "https://www.linkedin.com/in/stephenmainalink"
-    - label: GitHub
-      url: "https://github.com/akilisha"
+  hero:
+    eyebrow: Kerbdrop LLC · Independent Platform Engineering
+    title: Platform migrations that finish on deadline.
+    subtitle: >-
+      Senior architecture and hands-on delivery for forced VMware/Tanzu exits,
+      mainframe modernization, event-driven data platforms, and production AI
+      on the JVM. Scoped engagements that end with working systems.
+    primaryCta:
+      label: Discuss an engagement
+      href: "#contact"
+    secondaryCta:
+      label: Read the case studies
+      href: "#case-studies"
 
-  thesis:
-    eyebrow: The pattern
-    heading: Blazing the trail with enterprise solutions.
+  differentiators:
+    - title: Principal-led, no bench
+      body: >-
+        Direct engagement — the person you evaluate is the person doing the
+        work. No subcontracted bench and no handoff to junior staff.
+    - title: Proven at Fortune 500 scale
+      body: >-
+        Platform exits spanning 3,600+ projects and CI/CD sprawl of 600+
+        pipelines consolidated into one governed definition, on fixed dates.
+    - title: 20+ years in regulated domains
+      body: >-
+        Fintech, healthcare, insurance, and retail — environments where
+        auditability, correctness, and uptime come before demos.
+    - title: Scoped by outcome, bounded by dates
+      body: >-
+        A defined start date, end date, and deliverable for every engagement,
+        structured cleanly for C2C or vendor-partnership procurement.
+
+  contact:
+    eyebrow: Get in touch
+    heading: Have a migration or modernization deadline to hit?
     body: >-
-      Kerbdrop has consistently delivered engineering solutions before the
-      enterprise came up with a name for them: COBOL systems decomposed
-      into microservices years before "AI-assisted modernization" was a
-      category. A CDC platform publishing domain-owned events before "data
-      mesh" had a name. A tiered deployment governance model before
-      "platform engineering" and "golden paths" were part of the
-      vocabulary. That instinct hasn't gone anywhere. Most platform teams
-      now have the tooling — Gartner puts adoption at 80% of large orgs by
-      2027 — but fewer than a third are seeing it actually pay off, and the
-      same gap is opening up with AI governance bolted onto platforms
-      after the fact instead of built in from the start. That's today's
-      version of the same problem: not whether you've got the trend, but
-      whether it actually works.
+      Kerbdrop LLC is open to C2C subcontract and vendor-partnership engagements
+      — platform migrations, legacy modernization, event-driven data platforms,
+      and production AI integration. Reach out directly to discuss scope, rates,
+      and available capacity.
 
-  specializations:
-    - title: Platform migration & governance
-      detail: >-
-        Moving off VMware/Tanzu onto OpenShift or Kubernetes at enterprise
-        scale, with the guardrails that keep 3,000+ services from becoming
-        3,000 snowflakes.
-      client: Discover Financial Services
-    - title: Legacy modernization
-      detail: >-
-        Decomposing mainframe and monolith systems into micro-services,
-        including API design, documentation, and access management — with
-        the testing discipline that keeps the rewrite from becoming the
-        outage.
-      client: WPS Health Solutions
-    - title: Event-driven data platforms
-      detail: >-
-        CDC pipelines and stream processing that give every downstream
-        team its own live, domain-owned view of the data — not a shared
-        lake.
-      client: DAIS Technology
-    - title: AI integration for JVM systems
-      detail: >-
-        Wiring LLMs into production Java services in a way that's
-        observable and reliable, not just a demo that calls an API.
-      client: Oracle Corporation
+  sections: [hero, proof, services, casework, thesis, why, engagements, contact]
 
-  engagements:
-    - org: Discover Financial Services
-      note: Platform migration & CI/CD governance
-      years: "2021–2023, 2025–"
-    - org: Oracle Corporation
-      note: AI integration, payments infrastructure
-      years: "2024–2025"
-    - org: Comerica Bank
-      note: Engineering quality systems
-      years: "2023–2024"
-    - org: Expedia Group
-      note: ML-driven listing quality scoring
-      years: "2019–2020"
-    - org: Bank of America
-      note: Platform & frontend modernization
-      years: "2017–2019"
-    - org: WPS Health Solutions
-      note: Mainframe-to-microservices migration
-      years: "2014–2017"
-    - org: Best Buy
-      note: High-throughput logistics platform
-      years: "2013–2014"
+# ---------------------------------------------------------------------------
+personal:
+  brand: Stephen Maina
+  legalName: Stephen Maina · Kerbdrop
+  principalTitle: Senior Principal Architect
+  domain: https://smaina.kerbdrop.com
+  email: smaina@kerbdrop.com
+  engagementModel: Available for C2C and 1099 engagements — scoped and outcome-defined
+  positioning: >-
+    Stephen Maina is a senior principal architect helping enterprise teams
+    through platform migrations, legacy modernization, event-driven data
+    platforms, and JVM AI rollouts that hold up in production.
+
+  hero:
+    eyebrow: Stephen Maina · Senior Principal Architect
+    title: Platform engineering that survives contact with production.
+    subtitle: >-
+      I lead platform migrations, mainframe decompositions, event-driven data
+      builds, and JVM AI integrations that have to work under real constraints.
+      Scoped engagements with a start and an end — no ramp-up curve, no bench.
+    primaryCta:
+      label: Get in touch
+      href: "#contact"
+    secondaryCta:
+      label: Explore my work
+      href: "#case-studies"
+
+  differentiators:
+    - title: Senior hands on the system
+      body: The person you interview is the person writing the migration plan, the tests, and the pipeline code.
+    - title: Verified before cutover
+      body: Characterization tests, contract boundaries, and policy-as-code — so rewrites prove equivalence rather than hope for it.
+    - title: 20+ years, four regulated industries
+      body: Fintech, healthcare, insurance, and retail platforms at Discover, Oracle, Bank of America, WPS, and others.
+    - title: Built to be handed over
+      body: Engagements end with working systems, clear operational boundaries, and a team equipped to run them.
+
+  contact:
+    eyebrow: Get in touch
+    heading: Facing a forced migration or a rewrite nobody wants to own?
+    body: >-
+      If you have a platform exit on a fixed clock, a legacy system nobody wants
+      to touch, a data platform serving five teams from one lake, or an AI feature
+      that has to survive production — reach out directly. I work on C2C and 1099
+      engagements with a defined scope and end date.
 
   credentials:
     education:
@@ -218,15 +244,16 @@ business:
       - Oracle Cloud Infrastructure Associate
     yearsExperience: "20+"
 
-  # Business-only: powers the Differentiators and Capability Statement
-  # sections on the homepage. Core competencies reuse `specializations`
-  # above rather than duplicating a second list — one source of truth for
-  # "what Kerbdrop does." No certifications yet — that field is left out
-  # entirely rather than filled with a placeholder. Add a
-  # `certifications:` list here the day any are obtained.
-  capabilities:
-    differentiators:
-      - "20+ years of enterprise engineering experience across fintech, healthcare, insurance, and retail"
-      - "Direct engagement — the person you evaluate is the person doing the work, with no subcontracted bench in between"
-      - "Proven at Fortune 500 scale: platform migrations spanning 3,600+ services under fixed, no-slip deadlines"
-      - "Outcome-scoped engagements with a defined start and end date"
+  sectionCopy:
+    services:
+      eyebrow: Specializations
+      heading: Where I do my best work.
+      lead: Four areas where I've shipped production systems at enterprise scale — not slideware.
+    casework:
+      eyebrow: Case files
+      heading: Selected work, with the outcome up front.
+      lead: The situation, what I built, and why it held up.
+    why:
+      eyebrow: Why work with me
+      heading: Senior delivery, without the layers.
+  sections: [hero, proof, services, casework, thesis, why, engagements, credentials, writing, contact]
