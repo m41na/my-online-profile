@@ -1,29 +1,41 @@
 {
-  "name": "my-online-resume",
+  "name": "kerbdrop-sites",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "private": true,
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "dev:business": "cross-env SITE_TARGET=business astro dev",
-    "build": "astro build",
-    "build:personal": "cross-env SITE_TARGET=personal astro build",
-    "build:business": "cross-env SITE_TARGET=business astro build --outDir dist-business",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "cross-env SITE_TARGET=business vite",
+    "dev:personal": "cross-env SITE_TARGET=personal vite",
+    "dev:business": "cross-env SITE_TARGET=business vite",
+    "build": "npm run build:personal",
+    "build:personal": "cross-env SITE_TARGET=personal node scripts/build.mjs",
+    "build:business": "cross-env SITE_TARGET=business node scripts/build.mjs",
+    "build:all": "npm run build:personal && npm run build:business",
+    "preview": "node scripts/preview.mjs",
+    "new-post": "node scripts/new-post.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^7.0.5",
-    "@astrojs/sitemap": "^3.7.3",
-    "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.2",
-    "tailwindcss": "^4.3.3"
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/inter": "^5.2.5",
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.11.1",
+    "js-yaml": "^4.1.0",
+    "markdown-it": "^14.1.0",
+    "preact": "^10.26.4",
+    "preact-render-to-string": "^6.5.12",
+    "zod": "^3.24.3"
   },
   "devDependencies": {
-    "cross-env": "^10.1.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.15.0",
+    "cross-env": "^7.0.3",
+    "esbuild": "^0.25.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
     "wrangler": "^4.123.0"
   }
 }
