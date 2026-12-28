@@ -23,8 +23,7 @@ const domain = isBusiness ? 'https://kerbdrop.com' : 'https://smaina.kerbdrop.co
 console.log(`\nBuilding ${target} site -> ${outDir}/`);
 
 // Build into a clean staging directory first so output is never half-written.
-const stagingDir = resolve('.build', target);
-rmSync(stagingDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 150 });
+const stagingDir = resolve('.build', `${target}-${process.pid}-${Date.now()}`);
 mkdirSync(stagingDir, { recursive: true });
 
 // 2. Client bundle (fonts + CSS + tiny mobile-nav script).

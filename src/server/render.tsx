@@ -156,6 +156,7 @@ export function renderRoute(pathname: string, target: Target, assets: AssetInfo)
   );
 
   const canonicalUrl = `${profile.domain}${m.canonicalPath}`;
+  const ogImage = `${profile.domain}${target === 'business' ? '/og-image.png' : '/og-image-personal.png'}`;
   const assetTags =
     assets.mode === 'dev'
       ? '<script type="module" src="/src/client.ts"></script>'
@@ -190,8 +191,17 @@ export function renderRoute(pathname: string, target: Target, assets: AssetInfo)
     <meta property="og:description" content="${escapeHtml(m.description)}" />
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
     <meta property="og:site_name" content="${escapeHtml(profile.legalName)}" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(m.title)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${ogImage}" />
+    <meta name="theme-color" content="#0B1220" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     ${assetTags}
     ${jsonLd}
   </head>

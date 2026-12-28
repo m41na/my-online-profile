@@ -99,6 +99,21 @@ npm run new-post "My Post Title"
 Creates a draft post with `draft: true` (hidden). Flip to `draft: false` to
 publish at `/blog/<slug>/`.
 
+## Brand assets (logo, favicon, social cards)
+
+Vector-first brand files live in `public/` and `public/brand/` — the logo mark
+is a parcel with a `KB` label dropping to a kerb line, matching the favicon:
+
+- `public/favicon.svg` (+ `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`)
+- `public/brand/logo-mark.svg` and `logo-mark-512.png` (LinkedIn company logo square)
+- `public/brand/logo-lockup.svg` / `logo-lockup-dark.svg` and PNG renders (pure vector
+  paths — no font installation required)
+- `public/og-image.png` and `public/og-image-personal.png` — 1200x630 link-preview
+  cards wired into Open Graph and Twitter meta tags automatically.
+
+Once deployed, these are directly downloadable at URLs like
+`https://kerbdrop.com/brand/logo-lockup.svg`.
+
 ## Deploying to Cloudflare
 
 Both Cloudflare Worker projects stay configured exactly as they are today —
